@@ -91,7 +91,7 @@ calls, tokens and $ **per node**: every loop is another model call.
   node on the main model. Which node costs most, and why do routes differ?
 - **7b · Cheap decisions.** In `make_models`, build the fast model (`FAST_MODEL`: Gemini 3.1 Flash-Lite,
   ~6× cheaper) for `route`, `grade` and `rewrite`; answers stay on the main model.
-  **Target: ≥ 35% lower $ per correct answer, at most one more wrong answer, p95 latency no worse.**
+  **Target: ≥ 35% lower $ per correct answer, at most one more wrong answer.** Report p95 latency too.
 - **7c · One more lever.** Predict, then measure one: fewer passages (`TOP_K`), a shorter router
   prompt, a cheaper model in `concepts.yaml`, or a `max_tokens` cap. Runs are logged in `runs.jsonl`.
 
